@@ -1,28 +1,29 @@
 import type { Metadata } from "next";
-import { CONTACT_HERO } from "@/utils/contact";
-import ContactLeft from "@/components/contact/ContactLeft";
-import ContactForm from "@/components/contact/ContactForm";
-import ContactFAQ from "@/components/contact/ContactFAQ";
+import ContactPageClient from "@/components/contact/ContactPageClient";
 
 export const metadata: Metadata = {
-  title: "Contact Us | TEAM FURY",
+  title: "Contact Us",
   description:
-    "Get in touch with TEAM FURY via WhatsApp, Discord, or Instagram.",
+    "Get in touch with TEAM FURY via WhatsApp, Discord, or Instagram. We're available 24/7 to help you find the perfect Valorant account.",
+  alternates: {
+    canonical: "https://www.teamfury.store/contact",
+  },
+  openGraph: {
+    title: "Contact TEAM FURY",
+    description:
+      "Reach us via WhatsApp, Discord, or Instagram. 24/7 support for Valorant account purchases.",
+    url: "https://www.teamfury.store/contact",
+    images: [
+      {
+        url: "/tf_logo_hd.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Contact TEAM FURY",
+      },
+    ],
+  },
 };
 
 export default function ContactPage() {
-  return (
-    <div className="font-sans">
-      <section className="text-center pt-20 pb-12 px-6 max-w-2xl mx-auto">
-        <div className="text-6xl mb-4">{CONTACT_HERO.emoji}</div>
-        <h1 className="text-4xl font-extrabold mb-3">{CONTACT_HERO.heading}</h1>
-        <p className="text-white/50 text-base">{CONTACT_HERO.subheading}</p>
-      </section>
-      <section className="max-w-6xl mx-auto px-6 pb-20 grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
-        <ContactLeft />
-        <ContactForm />
-      </section>
-      <ContactFAQ />
-    </div>
-  );
+  return <ContactPageClient />;
 }
